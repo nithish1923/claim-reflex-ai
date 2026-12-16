@@ -1,6 +1,12 @@
 import os
+import sys
 import unittest
+from pathlib import Path
 from unittest.mock import Mock, patch
+
+# Make the backend module importable whether pytest is launched from the
+# repository root or from the backend directory.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from parser import _validate_pdf_url, extract_text_from_url
 
