@@ -130,3 +130,14 @@ backend/
  ├── main.py
  ├── validator.py
  ├── ai_engine.py
+
+
+## Backend PDF URL security configuration
+
+The backend accepts PDF URLs only when their hostname is explicitly allowlisted. Configure the Render/backend environment variable `ALLOWED_PDF_HOSTS` as a comma-separated list of trusted hostnames, for example:
+
+```text
+ALLOWED_PDF_HOSTS=documents.example.com,claims.example.com
+```
+
+Use only storage hosts controlled by your organization. URLs must use HTTPS on the standard port, redirects are rejected, DNS results must be public IP addresses, and downloads are limited to 20 MiB. Do not add user-controlled or arbitrary public hosts to this allowlist. These checks reduce SSRF exposure but do not replace network-level egress controls; restrict the backend's outbound network access in production.
